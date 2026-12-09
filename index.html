@@ -264,7 +264,7 @@ const card=(e,w)=>{const k=w+'-'+e.id;return `<article class="card${done[k]?' ok
 document.getElementById('gA').innerHTML=A.map(e=>card(e,'A')).join('');
 document.getElementById('gB').innerHTML=B.map(e=>card(e,'B')).join('');
 document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.k)return;done[t.dataset.k]=t.checked;t.closest('.card').classList.toggle('ok',t.checked);save()});
-for(const b of document.querySelectorAll('.reset')) b.addEventListener('click',()=>{const w=b.dataset.w;for(const i of document.querySelectorAll(`input[data-k^="${w}-"]`)){i.checked=false;i.closest('.card').classList.remove('ok');delete done[i.dataset.k]}save()});
+for(const b of document.querySelectorAll('.reset[data-w]')) b.addEventListener('click',()=>{const w=b.dataset.w;for(const i of document.querySelectorAll(`input[data-k^="${w}-"]`)){i.checked=false;i.closest('.card').classList.remove('ok');delete done[i.dataset.k]}save()});
 const TW=900,HOLD=450,SEG=TW+HOLD,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const lerp=(a,b,k)=>{const o={};for(const key in a)o[key]=[a[key][0]+(b[key][0]-a[key][0])*k,a[key][1]+(b[key][1]-a[key][1])*k];return o};
 const els=[...document.querySelectorAll('g.anim')],vis=new Set();
@@ -273,7 +273,7 @@ els.forEach(g=>io.observe(g));
 let playing,raf=0,t0=performance.now();
 try{const s=localStorage.getItem('hw-anim');playing=s?s==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){playing=true}
 function frame(now){
-  const t=now-t0;
+  const t=Math.max(0,now-t0);
   for(const g of vis){
     const it=items[g.dataset.i];if(!it.frames)continue;
     const fr=it.frames,n=fr.length,seg=Math.floor(t/SEG)%n,loc=t%SEG,k=loc<TW?ease(loc/TW):1;
