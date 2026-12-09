@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренировки дома</title>
+<meta name="claude:search" content="Домашняя программа тренировок без гантелей: две чередующиеся тренировки на кор, спину и плечи и заминка. Каждое упражнение показано анимированной схематичной фигуркой в одном стиле, как гифка; на паузе видна схема со стрелками. Можно отмечать выполненные упражнения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тренерская карточка — коротко, по делу, ободряюще
+   IDEA: настенный плакат в зале с карточками упражнений
+   PICTURE: фигурки в одном стиле — бледный старт, оранжевое движение, стрелки
+   COLOUR and TYPE: белый/графит, глубокий синий бэнд, оранжевый акцент; Rubik + Onest
+   LAYOUT: шапка с расписанием, ряд ссылок, сетки карточек по тренировкам */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#16212c,#e9eef3);--mut:light-dark(#5b6876,#9aa7b4);--card:light-dark(#f3f5f8,#18212b);--wall:light-dark(#e4e9ef,#232e3a);--line:light-dark(#c9d1da,#3a4755);--acc:light-dark(#ff4f24,#ff7651);--band:light-dark(#1d3fa8,#142c78);--onband:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:var(--onband)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+.hero p{font-size:17px;max-width:46ch;opacity:.92;margin:16px 0 0}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.kit li{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;font-size:14px}
+.cal{background:rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.cal h3{font-size:16px;font-weight:500;margin-bottom:12px;opacity:.9}
+.week{display:grid;grid-template-columns:5.5em repeat(7,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
+.week span{text-align:center}
+.d{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:700 clamp(14px,2vw,20px) Rubik,sans-serif;background:rgba(255,255,255,.06);color:rgba(255,255,255,.45)}
+.d.A{background:var(--acc);color:#fff}.d.B{background:#fff;color:#1d3fa8}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;opacity:.9}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Кор, спина и плечи — дома, без гантелей</h1>
+      <p>Три тренировки в неделю по 30–40 минут. Тренировки А и Б чередуются. Первые две недели всё внимание на технику, нагрузку добавляем потом.</p>
+      <ul class="kit"><li>Коврик</li><li>Стена</li><li>Ролл</li><li>Диван или стул — для облегчённых вариантов</li></ul>
+    </div>
+    <div class="cal" aria-label="Расписание на две недели">
+      <h3>Расписание: повторяйте эти две недели</h3>
+      <div class="week"><span></span><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="week"><span>Неделя 1</span><div class="d A">А</div><div class="d"></div><div class="d B">Б</div><div class="d"></div><div class="d A">А</div><div class="d"></div><div class="d"></div></div>
+      <div class="week"><span>Неделя 2</span><div class="d B">Б</div><div class="d"></div><div class="d A">А</div><div class="d"></div><div class="d B">Б</div><div class="d"></div><div class="d"></div></div>
+      <div class="legend"><span><b style="background:var(--acc)"></b>А — кор и осанка</span><span><b style="background:#fff"></b>Б — сила и плечи</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;padding:10px max(5vw,16px)}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.playb{margin-left:auto;flex:none;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:none}
+.how{display:flex;flex-wrap:wrap;gap:18px;align-items:center;color:var(--mut);font-size:14px;margin-top:10px}
+.how i{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:8px;vertical-align:1px;font-style:normal}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="wrap scroll">
+  <a href="#workout-a">Тренировка А</a><a href="#workout-b">Тренировка Б</a><a href="#cooldown">Заминка</a><button id="play" class="reset playb" aria-pressed="true">Пауза — показать схемы</button>
+</div></nav>
+
+<style>
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.sec .sub{color:var(--mut);margin:8px 0 0;max-width:70ch}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.list li{background:var(--card);border-radius:12px;padding:14px 16px}
+.list b{display:block;font-weight:600}
+.list span{color:var(--mut);font-size:15px}
+</style>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.reset{font:600 15px Onest,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.reset:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h3{font-size:20px;font-weight:700}
+.dose{font:500 15px Rubik,sans-serif;color:var(--acc);white-space:nowrap}
+.card ul{margin:0;padding-left:1.15em}.card li{margin:3px 0}
+.alt{font-size:15px;color:var(--mut);margin:0}.alt b{color:var(--ink);font-weight:600}
+.done{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.card.ok{outline:2px solid var(--acc)}
+svg .b{stroke:var(--ink)}svg .a{stroke:var(--acc)}svg polyline,svg line,svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .hd{fill:var(--ink)}svg .floor{stroke:var(--line);stroke-width:2}svg .wall{fill:var(--wall)}
+svg .gh polyline,svg .gh line{stroke:var(--ink)}svg .gh circle{fill:var(--ink)}
+svg .arw{stroke:var(--acc);stroke-width:2.2}svg .guide{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:4 5}
+svg .lb{fill:var(--acc);font:700 14px Rubik,sans-serif}svg .lb.big{font-size:26px}
+#ah{fill:var(--acc)}
+</style>
+<section class="band sec" id="workout-a"><div class="wrap">
+  <div class="head"><div><h2>Тренировка А — кор и осанка</h2>
+  <p class="sub">Отдых между подходами 45–60 секунд. Около 30 минут. Первый подход каждого упражнения делайте чуть легче.</p>
+  <div class="how"><span><i style="background:var(--acc)"></i>оранжевым — то, что двигается</span><span>На паузе: <i style="background:var(--ink);opacity:.22"></i>старт и стрелки</span></div></div>
+  <button class="reset" data-w="A">Сбросить отметки</button></div>
+  <div class="grid" id="gA"></div>
+</div></section>
+
+<section class="band sec" id="workout-b" style="background:var(--card)"><div class="wrap">
+  <div class="head"><div><h2>Тренировка Б — сила и плечи</h2>
+  <p class="sub">Отдых 60–90 секунд. Около 35–40 минут.</p></div>
+  <button class="reset" data-w="B">Сбросить отметки</button></div>
+  <div class="grid" id="gB"></div>
+</div></section>
+<style>#workout-b .card{background:var(--bg)}#workout-b .card svg{background:var(--card)}</style>
+
+<section class="band sec" id="cooldown"><div class="wrap">
+  <h2>Заминка — 5 минут</h2>
+  <ul class="list">
+    <li><b>Ролл</b><span>спина между лопатками, ягодицы, бёдра — по 30–60 секунд, медленно. Поясницу не катайте</span></li>
+    <li><b>Поза ребёнка</b><span>30–60 секунд: сядьте на пятки, руки вытяните вперёд по полу</span></li>
+    <li><b>Растяжка бедра стоя</b><span>по 30 секунд: возьмитесь за стопу и подтяните пятку к ягодице</span></li>
+  </ul>
+</div></section>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path id="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs></svg>
+
+<script>
+{
+const deadbug={id:'deadbug',name:'Мёртвый жук',view:'side',dy:20,
+ pose:{h:[70,121],n:[86,122],p:[130,122],ne:[66,108],nh:[44,104],fe:[90,99],fh:[90,77],nk:[130,93],nf:[157,93],fk:[159,118],ff:[188,115]},
+ hl:['nearArm','farLeg'],ghost:[{pts:{ne:[86,99],nh:[86,77],fk:[133,94],ff:[160,94]},limbs:['nearArm','farLeg']}],
+ arrows:[[80,72,46,96,14],[167,90,192,108,-10]],
+ frames:[{p:{ne:[86,99],nh:[86,77],fe:[90,99],fh:[90,77],nk:[130,93],nf:[157,93],fk:[133,94],ff:[160,94]}},{p:{},hl:['nearArm','farLeg']},
+  {p:{ne:[86,99],nh:[86,77],fe:[90,99],fh:[90,77],nk:[130,93],nf:[157,93],fk:[133,94],ff:[160,94]}},{p:{ne:[86,99],nh:[86,77],fe:[70,107],fh:[48,103],nk:[159,119],nf:[188,116],fk:[133,94],ff:[160,94]},hl:['farArm','nearLeg']}]};
+const A=[
+ {...deadbug,dose:'3 × 8–10 на сторону',cues:['Поясница всё время прижата к полу','Опускайте руку и противоположную ногу за 2–3 секунды','Выдох — на опускании'],alt:['Проще','двигайте только ногами, руки держите вверху']},
+ {id:'birddog',name:'Птица-собака',dose:'3 × 8–10 на сторону',view:'side',dy:20,
+  pose:{h:[146,78],n:[132,84],p:[92,94],ne:[156,82],nh:[178,80],fe:[133,106],fh:[134,128],nk:[92,128],nf:[60,129],fk:[58,92],ff:[26,90]},
+  hl:['nearArm','farLeg'],ghost:[{pts:{ne:[137,106],nh:[138,128],fk:[95,128],ff:[63,129]},limbs:['nearArm','farLeg']}],
+  arrows:[[146,118,176,92,12],[68,120,32,98,-12]],
+  frames:[{p:{ne:[137,106],nh:[138,128],fk:[95,128],ff:[63,129]}},{p:{},hl:['nearArm','farLeg']},
+   {p:{ne:[137,106],nh:[138,128],fk:[95,128],ff:[63,129]}},{p:{ne:[137,106],nh:[138,128],fe:[154,83],fh:[176,81],fk:[95,128],ff:[63,129],nk:[60,93],nf:[28,91]},hl:['farArm','nearLeg']}],
+  cues:['Ладони под плечами, колени под тазом','Рука и противоположная нога — в одну линию со спиной','Таз не перекашивается: представьте стакан воды на пояснице'],alt:['Проще','поднимайте по очереди только руку или только ногу']},
+ {id:'bridge',name:'Ягодичный мост',dose:'3 × 12–15',view:'side',dy:20,
+  pose:{h:[55,123],n:[70,124],p:[106,100],ne:[94,126],nh:[118,127],fe:[92,125],fh:[116,126],nk:[138,90],nf:[148,124],fk:[134,91],ff:[144,124]},
+  hl:['torso'],ghost:[{pts:{p:[116,124],nk:[140,98],nf:[150,126]},limbs:['torso','nearLeg']}],
+  arrows:[[116,118,110,104,0]],
+  frames:[{p:{p:[116,124],nk:[140,98],nf:[150,126],fk:[136,99],ff:[146,126]}},{p:{}}],
+  cues:['Стопы на ширине таза, пятки ближе к ягодицам','Толкайтесь пятками до прямой линии «колени — плечи»','Наверху сожмите ягодицы на 2 секунды, поясницу не прогибайте'],alt:['Сложнее','на одной ноге']},
+ {id:'superman',name:'Супермен',dose:'3 × 10–12',view:'side',dy:20,
+  pose:{h:[154,112],n:[140,118],p:[100,124],ne:[164,110],nh:[186,104],nk:[67,120],nf:[36,112]},
+  hl:['nearArm','farArm','nearLeg','farLeg'],ghost:[{pts:{ne:[164,126],nh:[188,127],nk:[67,127],nf:[35,128]},limbs:['nearArm','nearLeg']}],
+  arrows:[[200,124,200,106,0],[24,124,24,108,0]],
+  cues:['Лёжа на животе, руки вытянуты вперёд','Одновременно приподнимите руки, грудь и ноги на 5–10 см','Задержитесь на 2 секунды, смотрите в пол'],alt:['Проще','поднимайте по очереди руки и ноги']},
+ {id:'ytw',name:'Y-T-W лёжа',dose:'2 × по 8 каждой буквы',view:'front',noFloor:true,
+  props:'<rect x="42" y="2" width="156" height="160" rx="12" class="wall"/>',
+  pose:{le:[94,27],lh:[83,8],re:[146,27],rh:[157,8]},hl:['arms'],
+  ghost:[{pts:{le:[81,46],lh:[59,46],re:[159,46],rh:[181,46]}},{pts:{le:[88,64],lh:[78,44],re:[152,64],rh:[162,44]}}],
+  labels:[[166,16,'Y'],[186,40,'T'],[170,62,'W']],
+  frames:[{p:{},label:'Y'},{p:{le:[81,46],lh:[59,46],re:[159,46],rh:[181,46]},label:'T'},{p:{le:[88,64],lh:[78,44],re:[152,64],rh:[162,44]},label:'W'}],
+  cues:['Вид сверху: лёжа на животе, лоб на полотенце','Поднимайте руки над полом, сводя лопатки: Y — по диагонали вверх, T — в стороны, W — локти согнуты у боков','Большие пальцы смотрят вверх, плечи не тянутся к ушам'],alt:['Проще','держите каждую позицию по 2 секунды, меньше повторов']},
+ {id:'wallslide',name:'Скольжение у стены',dose:'2 × 10–12',view:'front',
+  props:'<rect x="66" y="0" width="108" height="152" rx="3" class="wall"/>',
+  pose:{le:[94,25],lh:[84,6],re:[146,25],rh:[156,6]},hl:['arms'],
+  ghost:[{pts:{le:[86,54],lh:[82,32],re:[154,54],rh:[158,32]}}],
+  arrows:[[70,34,76,10,6],[170,34,164,10,-6]],
+  cues:['Спиной к стене: затылок, лопатки и ягодицы касаются её','Руки буквой W, локти и запястья прижаты к стене','Скользите руками вверх до Y и обратно, не отрывая их от стены'],alt:['Проще','отставьте стопы на шаг от стены']},
+ {id:'plank',name:'Планка на локтях',dose:'3 × 20–40 сек',view:'side',dy:20,
+  props:'<line x1="30" y1="112" x2="140" y2="84" class="guide"/>',
+  pose:{h:[155,96],n:[142,100],p:[101,110],ne:[142,124],nh:[164,126],nk:[67,119],nf:[36,127]},hl:['torso'],
+  cues:['Локти под плечами','Тело — прямая линия от пяток до макушки','Напрягите пресс и ягодицы: таз не провисает и не задирается'],alt:['Проще','с опорой на колени']},
+ {id:'sideplank',name:'Боковая планка',dose:'2 × 15–30 сек на сторону',view:'side',dy:20,
+  pose:{h:[155,96],n:[142,100],p:[101,110],ne:[142,76],nh:[142,54],fe:[142,124],fh:[152,127],nk:[67,119],nf:[36,127]},
+  hl:['torso'],ghost:[{pts:{p:[100,123],nk:[67,127]},limbs:['torso','nearLeg']}],
+  arrows:[[112,130,110,115,0]],
+  cues:['Локоть под плечом, ноги вместе','Поднимите таз до прямой линии от стоп до головы','Верхнюю руку держите вверх или на поясе'],alt:['Проще','опора на нижнее колено']}
+];
+const B=[
+ {id:'squat',name:'Приседания',dose:'3 × 12–15',view:'side',dy:0,
+  pose:{h:[130,61],n:[124,74],p:[106,112],ne:[147,70],nh:[169,68],nk:[138,122],nf:[120,148]},
+  hl:['nearLeg','farLeg'],ghost:[{pts:{h:[124,26],n:[122,40],p:[120,82],ne:[122,64],nh:[123,86],fe:[119,63],fh:[120,85],nk:[121,116],nf:[120,148],fk:[117,116],ff:[116,148]},limbs:'all'}],
+  arrows:[[96,84,94,108,-6]],
+  cues:['Стопы на ширине плеч, носки чуть врозь','Отводите таз назад, как будто садитесь на стул','Пятки на полу, колени смотрят туда же, куда носки'],alt:['Проще','садитесь на стул и вставайте с него']},
+ {id:'lunge',name:'Выпады назад',dose:'3 × 8–10 на ногу',view:'side',dy:0,
+  pose:{h:[97,60],n:[96,74],p:[96,116],ne:[98,98],nh:[101,120],fk:[130,116],ff:[130,148],nk:[72,140],nf:[44,146]},
+  hl:['nearLeg'],ghost:[{pts:{h:[113,26],n:[112,40],p:[110,82],ne:[113,64],nh:[114,86],fe:[109,63],fh:[110,85],nk:[111,116],nf:[110,148],fk:[107,116],ff:[106,148]},limbs:'all'}],
+  arrows:[[100,136,50,132,-10]],
+  cues:['Шагните ногой назад и опуститесь, пока заднее колено почти не коснётся пола','Переднее колено над стопой, корпус прямой','Вернитесь, толкаясь пяткой передней ноги'],alt:['Проще','держитесь рукой за стену или спинку стула']},
+ {id:'pushup',name:'Отжимания',dose:'3 × 6–12',view:'side',dy:0,
+  pose:{h:[171,128],n:[157,130],p:[115,136],ne:[136,134],nh:[150,148],nk:[82,141],nf:[50,146]},
+  hl:['torso','nearArm'],ghost:[{pts:{h:[163,96],n:[150,102],p:[111,119],ne:[150,125],nh:[150,148],fe:[146,124],fh:[146,147],nk:[80,133],nf:[50,146],fk:[76,132],ff:[46,145]},limbs:'all'}],
+  arrows:[[184,96,186,120,-6]],
+  cues:['Ладони чуть шире плеч, тело прямое, как в планке','Опускайтесь грудью к полу, локти назад под 45°, а не в стороны','Поднимайтесь, не прогибая поясницу'],alt:['Проще','от дивана, стола или с колен']},
+ {id:'pike',name:'Пайк-отжимания',dose:'3 × 6–10',view:'side',dy:0,
+  pose:{h:[157,133],n:[146,124],p:[110,92],ne:[130,136],nh:[150,148],nk:[89,120],nf:[68,148]},
+  hl:['torso','nearArm'],ghost:[{pts:{h:[153,111],n:[140,106],p:[100,90],ne:[146,127],nh:[150,148],fe:[142,126],fh:[146,147],nk:[84,119],nf:[68,148],fk:[80,118],ff:[64,147]},limbs:'all'}],
+  arrows:[[174,104,174,128,0]],
+  cues:['Встаньте «домиком»: таз высоко, тело — перевёрнутая V','Сгибая локти, опускайте макушку к полу между ладонями','Выжмите себя обратно — работают плечи, а не грудь'],alt:['Проще','опускайтесь неглубоко, ноги ближе к рукам']},
+ {id:'taps',name:'Касания плеч в планке',dose:'3 × 10–16 касаний',view:'side',dy:0,
+  pose:{h:[163,96],n:[150,102],p:[111,119],ne:[136,121],nh:[150,104],fe:[152,125],fh:[152,148],nk:[80,133],nf:[50,146]},
+  hl:['nearArm'],ghost:[{pts:{ne:[147,125],nh:[147,148]},limbs:['nearArm']}],
+  arrows:[[132,146,128,114,12]],
+  cues:['Высокая планка на прямых руках, ноги чуть шире плеч','По очереди касайтесь ладонью противоположного плеча','Таз не раскачивается — это главное'],alt:['Проще','ноги шире или с колен']},
+ {id:'angels',name:'Обратные «снежные ангелы»',dose:'3 × 10',view:'front',noFloor:true,
+  props:'<rect x="42" y="2" width="156" height="160" rx="12" class="wall"/>',
+  pose:{le:[101,24],lh:[98,4],re:[139,24],rh:[142,4]},hl:['arms'],
+  ghost:[{pts:{le:[100,68],lh:[98,90],re:[140,68],rh:[142,90]}},{pts:{le:[81,46],lh:[59,46],re:[159,46],rh:[181,46]}}],
+  arrows:[[86,94,58,58,-10],[56,36,88,8,-10]],
+  frames:[{p:{le:[100,68],lh:[98,90],re:[140,68],rh:[142,90]}},{p:{le:[81,46],lh:[59,46],re:[159,46],rh:[181,46]}},{p:{}},{p:{le:[81,46],lh:[59,46],re:[159,46],rh:[181,46]}}],
+  cues:['Вид сверху: лёжа на животе, руки вдоль тела, ладони вниз','Приподнимите руки и ведите их по дуге через стороны за голову и обратно','Руки не касаются пола, лопатки сведены и опущены'],alt:['Проще','короткая дуга — только до положения T']},
+ {...deadbug,id:'deadbug2',dose:'2 × 8–10 на сторону',cues:['Поясница прижата к полу','Медленно, с выдохом на опускании'],alt:['Зачем здесь','добить кор в конце тренировки']}
+];
+
+const L={nearArm:['n','ne','nh'],farArm:['n','fe','fh'],nearLeg:['p','nk','nf'],farLeg:['p','fk','ff'],torso:['n','p']};
+const pl=(keys,P,w,cls,op)=>`<polyline points="${keys.map(k=>P[k].map(v=>+v.toFixed(1)).join(',')).join(' ')}" class="${cls}" stroke-width="${w}"${op?` opacity="${op}"`:''}/>`;
+const arrow=([x1,y1,x2,y2,b])=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,cx=(x1+x2)/2-dy/l*b,cy=(y1+y2)/2+dx/l*b;return `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" class="arw" marker-end="url(#ar)"/>`};
+const fillFar=P=>{for(const [f,n] of [['fe','ne'],['fh','nh'],['fk','nk'],['ff','nf']]) if(!P[f]) P[f]=[P[n][0]-4,P[n][1]-1];return P};
+const F0={h:[120,28],n:[120,42],p:[120,88],sl:[105,46],sr:[135,46],hl:[113,90],hr:[127,90],lk:[111,120],lf:[110,148],rk:[129,120],rf:[130,148]};
+const norm=(e,pose)=>e.view==='front'?{...F0,...pose}:fillFar({...pose});
+
+function sideFig(P,hlist,ghosts){
+  const hl=new Set(hlist||[]),c=l=>hl.has(l)?'a':'b';
+  let s='';
+  for(const g of ghosts||[]){
+    const G={...P,...g.pts},all=g.limbs==='all',ls=all?['farArm','farLeg','torso','nearLeg','nearArm']:g.limbs;
+    s+=`<g class="gh" opacity=".2">${ls.map(l=>pl(L[l],G,l==='torso'?13:8,'')).join('')}${all?`<line x1="${G.n[0]}" y1="${G.n[1]}" x2="${G.h[0]}" y2="${G.h[1]}" stroke-width="6"/><circle cx="${G.h[0]}" cy="${G.h[1]}" r="9.5"/>`:''}</g>`;
+  }
+  s+=pl(L.farArm,P,8,c('farArm'),.5)+pl(L.farLeg,P,8,c('farLeg'),.5);
+  s+=`<line x1="${P.n[0]}" y1="${P.n[1]}" x2="${P.h[0]}" y2="${P.h[1]}" class="b" stroke-width="6"/>`;
+  s+=pl(L.torso,P,13,c('torso'))+pl(L.nearLeg,P,8,c('nearLeg'))+pl(L.nearArm,P,8,c('nearArm'));
+  return s+`<circle cx="${P.h[0]}" cy="${P.h[1]}" r="9.5" class="hd"/>`;
+}
+function frontFig(P,hlArms,ghosts){
+  const arm=(Q,cls)=>pl(['sl','le','lh'],Q,8,cls)+pl(['sr','re','rh'],Q,8,cls);
+  let s='';
+  for(const g of ghosts||[]) s+=`<g class="gh" opacity=".2">${arm({...P,...g.pts},'')}</g>`;
+  s+=pl(['hl','lk','lf'],P,9,'b')+pl(['hr','rk','rf'],P,9,'b')+pl(['hl','hr'],P,10,'b')+pl(['n','p'],P,17,'b')+pl(['sl','sr'],P,10,'b');
+  return s+arm(P,hlArms?'a':'b')+`<circle cx="${P.h[0]}" cy="${P.h[1]}" r="10" class="hd"/>`;
+}
+const figFor=(e,P,hl,ghosts)=>e.view==='front'?frontFig(P,(hl||[]).includes('arms'),ghosts):sideFig(P,hl,ghosts);
+const staticInner=e=>figFor(e,norm(e,e.pose),e.hl,e.ghost)+(e.arrows||[]).map(arrow).join('')+(e.labels||[]).map(([x,y,t])=>`<text x="${x}" y="${y}" class="lb">${t}</text>`).join('');
+function framesOf(e){
+  let f=e.frames?e.frames.map(x=>({pose:{...e.pose,...x.p},hl:x.hl,label:x.label}))
+    :e.ghost&&e.ghost.length?[{pose:{...e.pose,...e.ghost[0].pts}},{pose:e.pose,hl:e.hl}]:null;
+  return f&&f.map(x=>({...x,pose:norm(e,x.pose)}));
+}
+let uid=0;const items=[];
+function svg(e){
+  const i=uid++;items[i]={e,frames:framesOf(e)};
+  return `<svg viewBox="0 0 240 170" role="img" aria-label="${e.name}">${e.noFloor?'':'<line x1="8" y1="152" x2="232" y2="152" class="floor"/>'}<g transform="translate(0,${e.dy||0})">${e.props||''}<g class="anim" data-i="${i}">${staticInner(e)}</g></g></svg>`;
+}
+let done={};try{done=JSON.parse(localStorage.getItem('hw-done')||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem('hw-done',JSON.stringify(done))}catch(_){}};
+const card=(e,w)=>{const k=w+'-'+e.id;return `<article class="card${done[k]?' ok':''}">${svg(e)}<div class="body"><div class="top"><h3>${e.name}</h3><span class="dose">${e.dose}</span></div><ul>${e.cues.map(x=>`<li>${x}</li>`).join('')}</ul><p class="alt"><b>${e.alt[0]}:</b> ${e.alt[1]}</p><label class="done"><input type="checkbox" data-k="${k}"${done[k]?' checked':''}> Сделано</label></div></article>`};
+document.getElementById('gA').innerHTML=A.map(e=>card(e,'A')).join('');
+document.getElementById('gB').innerHTML=B.map(e=>card(e,'B')).join('');
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.k)return;done[t.dataset.k]=t.checked;t.closest('.card').classList.toggle('ok',t.checked);save()});
+for(const b of document.querySelectorAll('.reset')) b.addEventListener('click',()=>{const w=b.dataset.w;for(const i of document.querySelectorAll(`input[data-k^="${w}-"]`)){i.checked=false;i.closest('.card').classList.remove('ok');delete done[i.dataset.k]}save()});
+const TW=900,HOLD=450,SEG=TW+HOLD,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,k)=>{const o={};for(const key in a)o[key]=[a[key][0]+(b[key][0]-a[key][0])*k,a[key][1]+(b[key][1]-a[key][1])*k];return o};
+const els=[...document.querySelectorAll('g.anim')],vis=new Set();
+const io=new IntersectionObserver(es=>{for(const x of es){x.isIntersecting?vis.add(x.target):vis.delete(x.target)}},{rootMargin:'100px'});
+els.forEach(g=>io.observe(g));
+let playing,raf=0,t0=performance.now();
+try{const s=localStorage.getItem('hw-anim');playing=s?s==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){playing=true}
+function frame(now){
+  const t=now-t0;
+  for(const g of vis){
+    const it=items[g.dataset.i];if(!it.frames)continue;
+    const fr=it.frames,n=fr.length,seg=Math.floor(t/SEG)%n,loc=t%SEG,k=loc<TW?ease(loc/TW):1;
+    const a=fr[seg],b=fr[(seg+1)%n],hl=b.hl||a.hl||it.e.hl,lab=k>.5?b.label:a.label;
+    g.innerHTML=figFor(it.e,lerp(a.pose,b.pose,k),hl,null)+(lab?`<text x="178" y="34" class="lb big">${lab}</text>`:'');
+  }
+  if(playing)raf=requestAnimationFrame(frame);
+}
+const btn=document.getElementById('play');
+function setPlay(v){
+  playing=v;btn.textContent=v?'Пауза — показать схемы':'Запустить анимацию';btn.setAttribute('aria-pressed',v);
+  cancelAnimationFrame(raf);
+  if(v){t0=performance.now();raf=requestAnimationFrame(frame)}else els.forEach(g=>{g.innerHTML=staticInner(items[g.dataset.i].e)});
+  try{localStorage.setItem('hw-anim',v?'1':'0')}catch(_){}
+}
+btn.addEventListener('click',()=>setPlay(!playing));
+setPlay(playing);
+}
+</script>
+</body>
+</html>
